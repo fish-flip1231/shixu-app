@@ -1,0 +1,17 @@
+{
+  "tasks": [
+    { "id": "t_demo_1", "title": "示例任务（旧版格式）", "note": "用来验证旧备份迁移", "date": "2026-12-14", "start": "09:00", "end": "10:00", "done": false, "remind": 10, "createdAt": 1 },
+    { "id": "t_demo_2", "title": "已完成任务", "note": "", "date": "2026-12-13", "start": "14:00", "end": "15:00", "done": true, "completedAt": 1765600000000, "remind": 5, "createdAt": 1 }
+  ],
+  "goals": [
+    { "id": "g_demo", "title": "示例目标", "note": "", "color": "#4863eb", "createdAt": 1, "subGoals": [ { "id": "sg_demo", "title": "示例小目标", "note": "", "createdAt": 1 } ] }
+  ],
+  "memos": [
+    { "id": "m_demo", "title": "示例备忘", "content": "示例内容", "pinned": true, "createdAt": 1, "updatedAt": 1 }
+  ],
+  "stats": { "focusMinutes": 0, "focusSessions": 0, "focusDays": [] },
+  "settings": { "theme": "sakura", "accent": "#d65b8f", "cardOpacity": 84 },
+  "selectedDate": "2026-12-14",
+  "activeTab": "today",
+  "view": "day"
+}

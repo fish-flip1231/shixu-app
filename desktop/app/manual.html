@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fc">
+<title>时序 · 使用说明</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f6fc;
+    --surface: #ffffff;
+    --surface-2: #eef1f8;
+    --ink: #18202c;
+    --muted: #6d798b;
+    --line: rgba(24, 32, 44, .10);
+    --accent: #4863eb;
+    --accent-soft: rgba(72, 99, 235, .10);
+    --good: #16865c;
+    --good-soft: rgba(22, 134, 92, .10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #0f1218;
+      --surface: #181c25;
+      --surface-2: #202533;
+      --ink: #eef1f8;
+      --muted: #96a1b5;
+      --line: rgba(255, 255, 255, .10);
+      --accent: #98a6ff;
+      --accent-soft: rgba(120, 138, 255, .16);
+      --good: #65d2a5;
+      --good-soft: rgba(101, 210, 165, .12);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 520px at 105% -8%, rgba(122, 88, 238, .12), transparent 62%),
+      radial-gradient(760px 460px at -12% 10%, rgba(72, 99, 235, .10), transparent 58%),
+      var(--bg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 36px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  .hero {
+    padding: calc(env(safe-area-inset-top, 0px) + 28px) 0 18px;
+    text-align: center;
+  }
+  .hero-icon {
+    width: 64px; height: 64px; border-radius: 20px; margin: 0 auto 12px;
+    display: grid; place-items: center; color: #fff;
+    background: linear-gradient(135deg, #4863eb, #7a58ee);
+    box-shadow: 0 12px 26px rgba(72, 99, 235, .32);
+  }
+  .hero-icon svg { width: 32px; height: 32px; }
+  .hero h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: .5px; }
+  .hero p { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; }
+  .toc { padding: 13px 14px; margin-bottom: 14px; }
+  .toc strong { display: block; font-size: 12.5px; margin-bottom: 6px; }
+  .toc-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .toc-list a {
+    color: var(--accent); text-decoration: none; font-size: 11.5px;
+    background: var(--accent-soft); border-radius: 999px; padding: 4px 10px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(24, 32, 44, .06);
+    padding: 16px 16px 10px;
+    margin-bottom: 12px;
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 750;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .num {
+    width: 24px; height: 24px; flex: none; border-radius: 8px;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 12px; font-weight: 800; display: grid; place-items: center;
+  }
+  .card h3 { margin: 13px 0 4px; font-size: 14px; font-weight: 700; }
+  .card p { margin: 5px 0 8px; font-size: 13px; color: var(--muted); }
+  .card ul, .card ol { margin: 5px 0 10px; padding-left: 20px; font-size: 13px; color: var(--muted); }
+  .card li { margin: 3px 0; }
+  .card li b, .card p b { color: var(--ink); font-weight: 650; }
+  .tip {
+    margin: 9px 0 10px; padding: 9px 11px; border-radius: 12px;
+    background: var(--accent-soft); color: var(--ink); font-size: 12px; line-height: 1.6;
+  }
+  .tip.good { background: var(--good-soft); }
+  .tip b { color: var(--accent); }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps li { counter-increment: step; position: relative; padding-left: 27px; margin: 6px 0; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 2px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-size: 10px; font-weight: 700; display: grid; place-items: center;
+  }
+  .faq { border-top: 1px solid var(--line); padding: 10px 0; }
+  .faq:first-of-type { border-top: 0; }
+  .faq b { display: block; font-size: 13px; margin-bottom: 2px; }
+  .faq span { display: block; font-size: 12px; color: var(--muted); }
+  .footer { text-align: center; font-size: 11px; color: var(--muted); padding: 18px 0 0; }
+  .start-btn {
+    display: block; width: 100%; border: 0; border-radius: 14px; height: 48px;
+    background: linear-gradient(135deg, #4863eb, #7a58ee); color: #fff;
+    font-size: 15px; font-weight: 700; margin-top: 8px; box-shadow: 0 10px 22px rgba(72, 99, 235, .28);
+  }
+  @media (prefers-color-scheme: dark) {
+    .card { box-shadow: 0 8px 22px rgba(0, 0, 0, .22); }
+  }
+  .manual-top-close { position: fixed; right: 14px; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 10; border: 1px solid rgba(255,255,255,.35); background: rgba(24,32,44,.78); color: #fff; border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 600; }
+</style>
+</head>
+<body>
+<button class="manual-top-close" type="button" onclick="window.parent && window.parent.postMessage('manual-close', '*')">关闭</button>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="4"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2"/></svg>
+    </div>
+    <h1>时序使用说明</h1>
+    <p>贤哥设计的时序app<br>从待办、目标到桌面卡片，一页看懂</p>
+  </header>
+
+  <nav class="card toc" aria-label="目录">
+    <strong>快速目录</strong>
+    <div class="toc-list">
+      <a href="#start">快速开始</a>
+      <a href="#tabs">底部导航</a>
+      <a href="#task">任务与时间轴</a>
+      <a href="#goal">目标与备注</a>
+      <a href="#calendar">日历</a>
+      <a href="#memo">备忘录</a>
+      <a href="#checkin">打卡与专注</a>
+      <a href="#wallpaper">换壁纸</a>
+      <a href="#icon">换图标与桌面卡片</a>
+      <a href="#settings">外观与设置</a>
+      <a href="#backup">备份</a>
+      <a href="#faq">常见问题</a>
+    </div>
+  </nav>
+
+  <section class="card" id="start">
+    <h2><span class="num">1</span>快速开始</h2>
+    <p>时序是一款本地离线 App，所有任务、目标、备忘录都保存在手机本机。</p>
+    <ol class="steps">
+      <li>在底部点「时间轴」，点右下角「添加安排」或直接点时间轴空白处。</li>
+      <li>填写任务名称、日期、开始时间、结束时间，保存后就会出现在时间轴上。</li>
+      <li>没有确定时间的任务，勾选「暂不安排时间」，会进入「待安排」。</li>
+      <li>完成任务时点任务上的圆点打勾，完成率会自动更新。</li>
+      <li>想让桌面也能看到安排，到「设置 → 桌面卡片」添加桌面卡片。</li>
+    </ol>
+    <div class="tip good"><b>首次使用提示：</b>建议先到「设置」里开启通知权限、精确闹钟，再添加桌面卡片。</div>
+  </section>
+
+  <section class="card" id="tabs">
+    <h2><span class="num">2</span>底部导航</h2>
+    <ul>
+      <li><b>时间轴</b>：按天或按周安排任务，查看每个时间段。</li>
+      <li><b>目标</b>：大目标 → 小目标 → 任务，按任务数量统计完成率。</li>
+      <li><b>日历</b>：月历视图，可导入图片作为月历背景。</li>
+      <li><b>备忘录</b>：记录灵感、会议要点，支持置顶和搜索。</li>
+      <li><b>打卡</b>：任务打卡 + 独立习惯打卡、连续打卡、最近 8 周任务热力图、专注入口。</li>
+      <li><b>设置</b>：主题、壁纸、图标、铃声、通知、桌面卡片、备份。</li>
+    </ul>
+    <div class="tip">底部导航可以左右滑动，6 个入口保持一行显示。</div>
+  </section>
+
+  <section class="card" id="task">
+    <h2><span class="num">3</span>任务与时间轴</h2>
+    <h3>新建任务</h3>
+    <ul>
+      <li>点「添加安排」，填写任务名称、日期、开始/结束时间。</li>
+      <li>可以给任务挂到某个大目标或小目标下。</li>
+      <li>可以设置提醒：准时、提前 5/10/30 分钟、提前 1 小时或 1 天。</li>
+      <li>没有时间的任务勾选「暂不安排时间」，会出现在「待安排」。</li>
+    </ul>
+    <h3>日时间轴 / 周时间轴</h3>
+    <ul>
+      <li>顶部切换「日时间轴 / 周时间轴」。</li>
+      <li>日时间轴直接点空白时间段，可以按那个时间新建任务。</li>
+      <li>周时间轴横向滑动查看一周，点空白列可添加当天任务。</li>
+      <li>任务重叠时会自动并排显示。</li>
+    </ul>
+    <h3>打卡完成</h3>
+    <ul>
+      <li>任务右上角的圆点，或任务列表里的圆圈，都可以点击打卡。</li>
+      <li>完成后会更新目标、小目标、总完成率和连续打卡。</li>
+      <li>再次点击可以恢复为未完成。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="goal">
+    <h2><span class="num">4</span>目标与备注</h2>
+    <ul>
+      <li>在「目标」页新建大目标，可以填写目标说明和选择颜色。</li>
+      <li>进入目标后新建小目标，也可以给大目标或小目标添加任务。</li>
+      <li>目标和小目标都有备注，备注会显示在目标卡片和详情里。</li>
+      <li>完成百分比按任务数量计算：已完成任务数 ÷ 总任务数。</li>
+      <li>目标详情新增「行动打卡」：连续行动天数、本周次数、累计次数和最近 8 周热力图。</li>
+      <li>「今日行动」会列出今天该目标下的任务和打卡项，点圆圈就能直接完成或打卡。</li>
+      <li>目标卡片上会显示连续打卡天数；任务或打卡项完成得越多，打卡统计越完整。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="calendar">
+    <h2><span class="num">5</span>日历</h2>
+    <ul>
+      <li>「日历」页显示月历，点某一天会显示当天任务。</li>
+      <li>点「背景图」可以导入图片作为整块月历的背景。</li>
+      <li>日历背景支持「铺满」和「平铺图案」两种模式。</li>
+      <li>导入后可以在设置里调节日历图片遮罩，或移除背景图。</li>
+    </ul>
+    <div class="tip">建议使用浅色、细节不太密的图片，并把遮罩调高一些，日期和任务会更清楚。</div>
+  </section>
+
+  <section class="card" id="memo">
+    <h2><span class="num">6</span>备忘录</h2>
+    <ul>
+      <li>底部点「备忘录」，可以新建、搜索、编辑和置顶。</li>
+      <li>标题和内容都可以记录，适合写灵感、会议要点、临时想法。</li>
+      <li>旧数据会保留，升级 App 不会清空备忘录。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="checkin">
+    <h2><span class="num">7</span>打卡与专注</h2>
+    <h3>打卡页</h3>
+    <ul>
+      <li>显示完成率、今日打卡、连续打卡和累计专注时间。</li>
+      <li>「今日目标推进」按目标显示今天的行动完成情况，点目标可以进入目标详情。</li>
+      <li>「统计范围」可以选择全部目标或某个目标；选中后，完成率、今日打卡、连续天数、热力图和最近打卡都只统计这个目标。</li>
+      <li>最近 8 周打卡热力图：颜色越深，表示当天打卡次数越多（任务完成和打卡项都算）。</li>
+      <li>点热力图中的某一天，可以快速回到那天的日时间轴。</li>
+      <li>最近打卡里可以查看最近完成的任务和打卡项，点圆圈可以撤销。</li>
+    </ul>
+    <h3>习惯打卡</h3>
+    <ul>
+      <li>点「新建打卡项」，填写名称，选择打卡频率：每周固定几天 / 每周 N 次 / 每月 N 次；可以设置提醒时间并关联目标。</li>
+      <li>每周固定几天：按星期打卡，显示连续天数和本周进度；每周 N 次 / 每月 N 次：按周期显示进度（本周 x/N、本月 x/N）和连续达标周/月。</li>
+      <li>设了提醒时间后，到点会通过系统通知提醒；通知栏可以直接点「完成」打卡，也可以稍后 10 分钟。</li>
+      <li>点左边的圆圈给今天打卡；点下方最近 7 天的格子可以补卡或取消。</li>
+      <li>关联了目标的打卡项，会显示在目标详情的「行动打卡」和「今日行动」里。</li>
+      <li>提醒依赖系统闹钟和通知权限；OPPO 等机型建议在「提醒体检」里开启通知、精确闹钟、自启动和后台运行许可。</li>
+    </ul>
+    <h3>专注计时</h3>
+    <ul>
+      <li>打卡页点「开始专注」，进入专注界面。</li>
+      <li>支持 25 分钟、45 分钟、60 分钟和 5 分钟休息。</li>
+      <li>可以关联一个任务，专注时同时查看任务进入倒计时。</li>
+      <li>专注结束会记录分钟数和次数，并提醒你。</li>
+      <li>右上角时钟按钮也可以随时打开专注界面。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="wallpaper">
+    <h2><span class="num">8</span>更换 App 壁纸</h2>
+    <p>这里的壁纸是 <b>App 内部背景</b>，不会改变手机系统桌面壁纸。</p>
+    <ol class="steps">
+      <li>进入「设置 → 更换 App 壁纸」。</li>
+      <li>从相册选择一张图片。</li>
+      <li>进入裁切界面：单指拖动调整位置，滑动缩放调整大小。</li>
+      <li>把想展示的部分放到裁切框内，点右上角「保存」。</li>
+      <li>回到 App 后，壁纸会自动铺满整个页面。</li>
+    </ol>
+    <h3>让壁纸更好看</h3>
+    <ul>
+      <li>「设置 → 外观」可以调卡片透明度、壁纸遮罩、壁纸模糊。</li>
+      <li>壁纸太亮或太花：调高壁纸遮罩，或增加一点模糊。</li>
+      <li>壁纸被卡片挡住太多：调低卡片透明度。</li>
+      <li>原图四周有黑边：在裁切界面放大图片，把黑边拖到框外。</li>
+    </ul>
+    <div class="tip"><b>提示：</b>导入壁纸后保存的是屏幕比例的图片，不会拉伸变形，也不会出现上下黑框。</div>
+  </section>
+
+  <section class="card" id="icon">
+    <h2><span class="num">9</span>更换 App 图标与桌面卡片</h2>
+    <h3>更换 App 内图标</h3>
+    <ol class="steps">
+      <li>进入「设置 → 更换 App 图标」。</li>
+      <li>选择一张图片，App 会自动裁掉黑边并裁成正方形。</li>
+      <li>顶部图标、App 内标识和桌面卡片背景会使用这张图。</li>
+    </ol>
+    <h3>在桌面生成 1×1 图标卡片</h3>
+    <ol class="steps">
+      <li>进入「设置」底部「桌面卡片」。</li>
+      <li>点「添加 1×1 桌面图标」。</li>
+      <li>在系统弹出的确认框里点「添加」。</li>
+      <li>桌面会出现一个使用导入图片的图标卡片，点它打开时序。</li>
+    </ol>
+    <div class="tip"><b>为什么桌面默认 App 图标没有变？</b>安卓系统限制：已安装 App 的桌面启动图标由安装包决定，运行时不会直接替换成任意图片。1×1 桌面图标卡片是最接近自定义桌面图标的方式，没有系统小角标。原来的默认图标可以手动移出桌面，不会影响 App。</div>
+    <h3>4×2 任务卡片</h3>
+    <ul>
+      <li>在「设置 → 桌面卡片」点「添加 4×2 任务卡片」。</li>
+      <li>卡片会显示图片背景、明日时间轴、完成率和最多 4 条任务。</li>
+      <li>如果卡片看起来太大，可以移除后重新添加新的 1×1 图标卡片。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="settings">
+    <h2><span class="num">10</span>外观与设置</h2>
+    <h3>主题</h3>
+    <ul>
+      <li>预设主题：雾蓝、樱花、暗夜、极简。</li>
+      <li>可以自定义主色，全部页面按钮、进度条和强调色会同步变化。</li>
+      <li>可以调整卡片透明度、壁纸遮罩和壁纸模糊，并跟随系统浅色/深色模式。</li>
+    </ul>
+    <h3>提醒</h3>
+    <ul>
+      <li>首次使用建议开启「通知权限」和「精确闹钟」。</li>
+      <li>可以分别导入任务提醒铃声和专注结束铃声。</li>
+      <li>没有开启通知权限时，应用内仍会有打卡和专注记录。</li>
+    </ul>
+    <h3>桌面</h3>
+    <ul>
+      <li>桌面卡片区域可以添加 1×1 图标卡片和 4×2 任务卡片。</li>
+      <li>长按 App 图标，也可以使用「新建任务 / 开始专注 / 查看明天」快捷入口。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="backup">
+    <h2><span class="num">11</span>备份与恢复</h2>
+    <ul>
+      <li>「设置 → 导出备份」会生成一个 JSON 文件。</li>
+      <li>「设置 → 导入备份」可以恢复任务、目标、备忘录和设置。</li>
+      <li>数据保存在本机，不上传云端。</li>
+      <li>卸载 App 或清除应用数据会删除本机数据，重要数据请先导出备份。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="faq">
+    <h2><span class="num">12</span>常见问题</h2>
+    <div class="faq"><b>换了 App 图标，桌面 App 图标为什么没变？</b><span>安卓系统限制已安装 App 的启动图标；请改用「设置 → 桌面卡片 → 添加 1×1 桌面图标」。</span></div>
+    <div class="faq"><b>桌面图标卡片看起来偏大？</b><span>1×1 卡片会占满一个桌面格子，图标内已有留白。更新到包含新版留白的版本后，移除旧卡片并重新添加即可。</span></div>
+    <div class="faq"><b>壁纸有黑边或比例不对？</b><span>在壁纸裁切界面拖动、放大，把原图黑边拖出框外；保存后会按屏幕比例铺满。</span></div>
+    <div class="faq"><b>日历背景太花怎么办？</b><span>在设置里调高「日历图片遮罩」，或切换成「铺满 / 平铺图案」。</span></div>
+    <div class="faq"><b>任务提醒没有响？</b><span>到「设置」检查通知权限和精确闹钟是否开启，并确认任务设置了提醒时间。</span></div>
+    <div class="faq"><b>说明书还会自动弹出吗？</b><span>首次安装后只会自动显示一次，之后可以在「设置 → 使用说明」随时打开。</span></div>
+    <div class="faq"><b>App 里的数据会被上传吗？</b><span>当前版本不联网、不云同步，所有数据保存在本机。</span></div>
+  </section>
+
+  <footer class="footer">贤哥设计的时序app<br>时序 · 使用说明</footer>
+  <button class="start-btn" type="button" onclick="window.parent && window.parent.postMessage('manual-close', '*')">开始使用</button>
+</div>
+</body>
+</html>
